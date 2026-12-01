@@ -1,22 +1,22 @@
-// // Promise
-// const s=new Promise((resolve,reject)=>{
-//     setTimeout(()=>{
+// Promise
+const s=new Promise((resolve,reject)=>{
+    setTimeout(()=>{
 
-//         let success=true
-//         if (success) {
-//             resolve("succesfully executed")
-//         }else{
-//             reject("opps")
-//         }
-//     },2000)
-// })
-// s.then((value)=>{
-//     console.log(value)
-// }
-// )
-// s.catch((error)=>{
-//     console.log(error)
-// })
+        let success=true
+        if (success) {
+            resolve("succesfully executed")
+        }else{
+            reject("opps")
+        }
+    },2000)
+})
+s.then((value)=>{
+    console.log(value)
+}
+)
+s.catch((error)=>{
+    console.log(error)
+})
 // multiple promise and promise chain
 function check1() {
     return new Promise((resolve,reject)=>{
