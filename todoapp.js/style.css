@@ -1,0 +1,148 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border-radius: 24px;
+    background-color: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #4f46e5;
+}
+
+
+.inputwraper {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#todo-input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #1f2937;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#todo-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+#addtask {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #6366f1;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#addtask:hover {
+    background-color: #4f46e5;
+}
+
+#addtask:active {
+    transform: scale(0.97);
+}
+
+
+#tasklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#tasklist li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    color: #1f2937;
+    background-color: #f9fafb;
+    border: 1px solid #eef2ff;
+    border-radius: 12px;
+    animation: slideIn 0.25s ease;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#tasklist li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+#tasklist li.empty {
+    justify-content: center;
+    color: #9ca3af;
+    background-color: transparent;
+    border: 1px dashed #d1d5db;
+    font-style: italic;
+}
+
+#tasklist li.empty:hover {
+    transform: none;
+    box-shadow: none;
+}
+#tasklist li button {
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ef4444;
+    background-color: #fee2e2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#tasklist li button:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
