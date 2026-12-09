@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --danger: #ef4444;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 16px;
+    background: var(--bg);
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* ===== Container ===== */
+body > div {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 24px 0 12px;
+}
+
+/* ===== Product rows ===== */
+#product-list > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#product-list > div:hover {
+    border-color: #d1d5db;
+    box-shadow: var(--shadow);
+}
+
+/* ===== Add button (primary) ===== */
+#product-list button {
+    flex-shrink: 0;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+
+#product-list button:hover {
+    background: var(--primary-hover);
+}
+
+#product-list button:active {
+    transform: translateY(1px);
+}
+
+/* ===== Cart rows ===== */
+#cart-items > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ===== Remove button (ghost danger) ===== */
+#cart-items button {
+    flex-shrink: 0;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--danger);
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+
+#cart-items button:hover {
+    background: #fee2e2;
+}
+
+#cart-items button:active {
+    transform: translateY(1px);
+}
+
+/* ===== Empty state (text only) ===== */
+#empty-cart {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 16px 0;
+}
+
+/* ===== Total ===== */
+#empty-cart + div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+#total-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* ===== Checkout (primary) ===== */
+#checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+#checkout-btn:hover {
+    background: var(--primary-hover);
+}
+
+#checkout-btn:active {
+    transform: translateY(1px);
+}
