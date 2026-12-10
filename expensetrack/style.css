@@ -32,7 +32,7 @@ body {
   background-attachment: fixed;
 }
 
-/* ===== Glass card ===== */
+
 body > div {
   position: relative;
   width: 100%;
@@ -199,4 +199,35 @@ h1 {
   font-weight: 800;
   color: var(--green);
   text-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+}
+
+/* ===== Mobile responsive ===== */
+@media (max-width: 480px) {
+  body {
+    padding: 24px 12px;
+  }
+  body > div {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+  body > div::before {
+    left: 18px;
+    right: 18px;
+  }
+  h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  /* name, amount aur button — sab full width (stack), taake cramp na hon */
+  #e-amount,
+  #add-btn {
+    flex: 1 1 100%;
+  }
+  #expense-items li {
+    padding: 12px 13px;
+    font-size: 13px;
+  }
+  #total-price {
+    font-size: 22px;
+  }
 }
