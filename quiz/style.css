@@ -42,7 +42,7 @@ body {
   display: none !important;
 }
 
-/* ===================== TITLE ===================== */
+
 h1 {
   font-size: 38px;
   font-weight: 900;
@@ -53,7 +53,6 @@ h1 {
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
 }
 
-/* ===================== START BUTTON ===================== */
 #start-btn {
   padding: 17px 54px;
   font-size: 17px;
@@ -75,7 +74,7 @@ h1 {
   transform: translateY(-1px);
 }
 
-/* ===================== CARDS ===================== */
+
 #question-container,
 #result-container {
   width: 100%;
@@ -86,7 +85,6 @@ h1 {
   box-shadow: 0 30px 70px rgba(30, 27, 75, 0.35);
 }
 
-/* ===================== QUESTION ===================== */
 #question-text {
   font-size: 23px;
   font-weight: 800;
@@ -96,7 +94,7 @@ h1 {
   margin-bottom: 26px;
 }
 
-/* ===================== CHOICES (with A/B/C/D badges) ===================== */
+
 #choices-list {
   list-style: none;
   display: flex;
@@ -150,7 +148,7 @@ h1 {
   background: var(--accent);
 }
 
-/* ===================== NEXT / RESTART ===================== */
+
 #next-btn,
 #restart-btn {
   width: 100%;
@@ -178,7 +176,6 @@ h1 {
   transform: translateY(0);
 }
 
-/* ===================== RESULT ===================== */
 #result-container {
   text-align: center;
 }
@@ -194,7 +191,7 @@ h1 {
   -webkit-text-fill-color: transparent;
 }
 
-/* ===================== MOBILE ===================== */
+
 @media (max-width: 480px) {
   h1 { font-size: 29px; }
   #question-container,
