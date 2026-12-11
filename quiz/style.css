@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+  --accent: #6366f1;
+  --accent-dark: #4f46e5;
+  --accent-soft: #eef2ff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --correct: #22c55e;
+  --wrong: #ef4444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 32px 18px;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 500px at 12% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+    radial-gradient(800px 500px at 100% 100%, rgba(255, 255, 255, 0.12), transparent 50%),
+    linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #d946ef 100%);
+  background-attachment: fixed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===================== TITLE ===================== */
+h1 {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  text-align: center;
+  text-transform: capitalize;
+  color: #fff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* ===================== START BUTTON ===================== */
+#start-btn {
+  padding: 17px 54px;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--accent-dark);
+  background: #fff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+#start-btn:active {
+  transform: translateY(-1px);
+}
+
+/* ===================== CARDS ===================== */
+#question-container,
+#result-container {
+  width: 100%;
+  max-width: 540px;
+  padding: 34px 32px;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 30px 70px rgba(30, 27, 75, 0.35);
+}
+
+/* ===================== QUESTION ===================== */
+#question-text {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+  margin-bottom: 26px;
+}
+
+/* ===================== CHOICES (with A/B/C/D badges) ===================== */
+#choices-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+  counter-reset: choice;
+}
+#choices-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 15px 18px 15px 62px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease,
+              transform 0.18s ease, box-shadow 0.18s ease;
+}
+#choices-list li::before {
+  counter-increment: choice;
+  content: counter(choice, upper-alpha);
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+#choices-list li:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(99, 102, 241, 0.2);
+}
+#choices-list li:hover::before {
+  color: #fff;
+  background: var(--accent);
+}
+
+/* ===================== NEXT / RESTART ===================== */
+#next-btn,
+#restart-btn {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  text-transform: capitalize;
+  background: var(--accent);
+  box-shadow: 0 12px 26px rgba(99, 102, 241, 0.4);
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+#next-btn:hover,
+#restart-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(79, 70, 229, 0.45);
+}
+#next-btn:active,
+#restart-btn:active {
+  transform: translateY(0);
+}
+
+/* ===================== RESULT ===================== */
+#result-container {
+  text-align: center;
+}
+#result-container #score {
+  display: block;
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 26px;
+  background: linear-gradient(135deg, var(--accent), #d946ef);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===================== MOBILE ===================== */
+@media (max-width: 480px) {
+  h1 { font-size: 29px; }
+  #question-container,
+  #result-container { padding: 26px 22px; }
+  #question-text { font-size: 20px; }
+  #choices-list li { font-size: 14.5px; padding: 14px 16px 14px 58px; }
+  #start-btn { padding: 15px 44px; }
+  #result-container #score { font-size: 36px; }
+}
